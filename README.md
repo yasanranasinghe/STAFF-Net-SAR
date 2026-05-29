@@ -2,7 +2,7 @@
 
 A hybrid **Convolutional Neural Network + Vision Transformer** architecture with **RetinaNet** detector for ship detection in Synthetic Aperture Radar (SAR) imagery. This project combines the strengths of CNNs (local feature extraction) and ViTs (global context understanding) for robust maritime object detection.
 
-## 🎯 Key Features
+## Key Features
 
 - **Hybrid Backbone**: Dual-branch architecture fusing ConvNeXt (CNN) and MaxViT (ViT) features via learnable attention gates
 - **Feature Pyramid Network**: Multi-scale feature handling for ships of varying sizes
@@ -10,7 +10,7 @@ A hybrid **Convolutional Neural Network + Vision Transformer** architecture with
 - **Comprehensive Interpretability**: Grad-CAM, feature ablation, and counterfactual analysis
 - **Multi-Dataset Support**: Training and evaluation on FUSAR, HRSID, ISDD, SAR-Ship-Dataset, and SL-SSDD
 
-## 📊 Model Architecture
+## Model Architecture
 
 ```
 ┌─────────────────────────────────────────────┐
@@ -48,7 +48,7 @@ Classification Bbox Regression
 | **FPN Channels** | 192-dimensional feature channels across pyramid levels |
 | **Anchor Generator** | 4 scales × 5 aspect ratios = 20 anchors per location |
 
-## 🚀 Getting Started
+##  Getting Started
 
 ### Prerequisites
 
@@ -101,7 +101,7 @@ model = train_model(config, train_loader, val_loader)
 | [SAR_CNN_VIT_train_eval_SAR_Ship_Dataset_eval.ipynb](SAR_CNN_VIT_train_eval_SAR_Ship_Dataset_eval.ipynb) | SAR-Ship-Dataset evaluation |
 | [SAR_CNN_VIT_train_eval_SL_SSDD_eval.ipynb](SAR_CNN_VIT_train_eval_SL_SSDD_eval.ipynb) | SL-SSDD dataset evaluation |
 
-## 📋 Training Configuration
+## Training Configuration
 
 Key hyperparameters:
 
@@ -123,7 +123,7 @@ max_detections = 100        # Per image
 - **Loss**: RetinaNet focal loss (classification + L1 bbox regression)
 - **Device**: CUDA or MPS (Apple Silicon) with automatic fallback
 
-## 📊 Supported Datasets
+## Supported Datasets
 
 1. **FUSAR-Ship**: Chinese maritime dataset with detailed ship annotations
 2. **HRSID**: High-Resolution SAR Images Dataset
@@ -142,7 +142,7 @@ class_id center_x center_y width height
 
 Conversion utilities provided for COCO format (HRSID).
 
-## 🔍 Interpretability Analysis
+## Interpretability Analysis
 
 ### Grad-CAM (CNN Branch)
 Gradient-weighted activation mapping for CNN branch attention visualization.
@@ -171,14 +171,14 @@ importance_grid, heatmap = vit_feature_ablation_map(
 - Patch replacement: Replace ship with low-importance region
 - Sensitivity tracking: Confidence drop → detection failure threshold
 
-## 📈 Evaluation Metrics
+## Evaluation Metrics
 
 - **Average Precision (AP)**: mAP@IoU=0.5 (IoU threshold configurable)
 - **Precision-Recall Curve**: Detection threshold sweep
 - **F1 Score Grid Search**: Optimal threshold discovery
 - **Confusion Counts**: TP, FP, FN analysis
 
-## 🛠️ Model Details
+## Model Details
 
 ### Backbone: TimmDualBackboneFPN
 
@@ -195,7 +195,7 @@ importance_grid, heatmap = vit_feature_ablation_map(
 - **Mixed Precision**: Compatible with automatic mixed precision (AMP)
 - **Fixed Input Size**: Prevents dynamic resizing; all processing at 512×512
 
-## 📦 Pre-trained Models
+## Pre-trained Models
 
 **Best Model**: `cnn_vit_retinanet_t4_best.pth`
 - Trained on combined dataset
@@ -209,7 +209,7 @@ model.load_state_dict(torch.load('cnn_vit_retinanet_t4_best.pth', map_location=d
 model.to(device).eval()
 ```
 
-## 🎓 Key Insights & Design Decisions
+## Key Insights & Design Decisions
 
 1. **Asymmetric Branches**: CNN processes full resolution (detail), ViT processes downsampled (context)
 2. **Learnable Fusion**: Stage-specific weights learned during training for adaptive feature combination
@@ -217,7 +217,7 @@ model.to(device).eval()
 4. **Box Filtering**: Post-augmentation validation removes boxes < 2 pixels
 5. **Anchor Selection**: IoU + confidence hybrid metric for interpretability analysis
 
-## ⚠️ Important Notes
+## Important Notes
 
 - **Label Shift**: YOLO class 0 → RetinaNet class 1 (background=0)
 - **Box Clamping**: Always clip predictions to image bounds after augmentation
@@ -225,32 +225,32 @@ model.to(device).eval()
 - **MPS Memory**: Frequent cache clearing needed on Apple Silicon
 - **Backbone Freeze**: Don't modify without understanding training dynamics
 
-## 📚 Citation
+## Citation
 
 If you use STAFF-Net-SAR in your research, please cite:
 
 ```bibtex
-@project{staff_net_sar_2025,
-  title={STAFF-Net-SAR: CNN-ViT Hybrid Deep Learning for SAR Ship Detection},
+@project{staff_net_sar_2026,
+  title={STAFF-Net-SAR: Stage-wise feature fusion with hybrid CNN-ViT RetinaNet architecture for SAR-based ship detection },
   author={Your Name},
-  year={2025},
+  year={2026},
   url={https://github.com/yourusername/STAFF-Net-SAR}
 }
 ```
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see [LICENSE](LICENSE) file for details.
 
-## 🤝 Contributing
+## Contributing
 
 Contributions are welcome! Please feel free to submit issues or pull requests.
 
-## 📞 Contact
+## Contact
 
 For questions or collaborations, please open an issue on the repository.
 
-## 🙏 Acknowledgments
+## Acknowledgments
 
 - **Datasets**: FUSAR-Ship, HRSID, ISDD, SAR-Ship-Dataset, SL-SSDD authors
 - **Frameworks**: PyTorch, torchvision, timm, torchmetrics
@@ -258,5 +258,5 @@ For questions or collaborations, please open an issue on the repository.
 
 ---
 
-**Last Updated**: May 2025  
+**Last Updated**: May 2026  
 **Status**: Active Development
