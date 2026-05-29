@@ -232,9 +232,9 @@ If you use STAFF-Net-SAR in your research, please cite:
 ```bibtex
 @project{staff_net_sar_2026,
   title={STAFF-Net-SAR: Stage-wise feature fusion with hybrid CNN-ViT RetinaNet architecture for SAR-based ship detection },
-  author={Your Name},
+  author={MYB Ranasinghe},
   year={2026},
-  url={https://github.com/yourusername/STAFF-Net-SAR}
+  url={https://github.com/yasanranasinghe/STAFF-Net-SAR}
 }
 ```
 
