@@ -1,0 +1,4 @@
+[submodule "SAR-Ship-Dataset"]
+	path = SAR-Ship-Dataset
+	url = https://github.com/CAESAR-Radi/SAR-Ship-Dataset.git
+	ignore = untracked
